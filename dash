@@ -1,0 +1,52 @@
+import streamlit as st
+import pandas as pd
+from datetime import datetime
+
+# 1. 페이지 설정 (브라우저 탭 이름과 아이콘)
+st.set_page_config(page_title="한솔테크닉스 전략 대시보드", layout="wide")
+
+# 2. 경영진용 상단 바 (심플하게)
+st.title("🛡️ 한솔테크닉스 경쟁사 동향 실시간 모니터링")
+st.caption(f"최종 업데이트: {datetime.now().strftime('%Y-%m-%d %H:%M')} | 담당: 경영전략팀")
+
+# 3. CEO를 위한 4대 핵심 질문 (가장 먼저 보이게)
+st.markdown("### 📍 금일 의사결정 핵심 요약")
+c1, c2, c3, c4 = st.columns(4)
+with c1:
+    st.error("**1. 변화된 점**\n\n솔루엠/동양이엔피의 AI 서버 및 EV 파워 모듈 양산 본격화")
+with c2:
+    st.warning("**2. 기회와 위협**\n\n(위협) 중국 CVTE 통합보드 공세\n(기회) 고출력 서버 파워 수요 폭증")
+with c3:
+    st.info("**3. 대응 시점**\n\n**즉시 대응 필요**\n(25년 신규 모델 설계 확정 전)")
+with c4:
+    st.success("**4. 결정 사항**\n\n서버 파워 전담 조직 신설 및 SiC 반도체 선확보 승인")
+
+st.divider()
+
+# 4. 주요 이슈 리스트 (표 형태보다 읽기 쉬운 카드 형태)
+st.subheader("🚩 경쟁사별 핵심 이슈 (Top 5)")
+
+# 데이터 예시
+issues = [
+    {"comp": "솔루엠", "rank": "1순위", "title": "24년 1Q 영업이익 540억 (전년비 +12.5%)", "impact": "기존 TV 파워 물량 축소 및 고부가 제품 전환 가속화"},
+    {"comp": "동양이엔피", "rank": "1순위", "title": "SiC 적용 EV 충전 모듈 고객사 인증 완료", "impact": "전장용 고효율 파워 시장 내 경쟁 우위 점함"},
+    {"comp": "CVTE", "rank": "2순위", "title": "베트남 통합 보드 생산 수율 95% 달성", "impact": "저가형 TV 시장 내 한솔의 점유율 하락 위협"}
+]
+
+for i in issues:
+    with st.expander(f"[{i['comp']}] {i['title']}"):
+        st.write(f"**신뢰도:** {i['rank']}")
+        st.write(f"**전략적 영향:** {i['impact']}")
+        st.button("원문 공시 보기", key=i['title'])
+
+# 5. 하단 데이터 시각화
+st.divider()
+st.subheader("📊 시장 데이터 분석")
+col_left, col_right = st.columns(2)
+with col_left:
+    st.write("주요 경쟁사 영업이익률 추이")
+    chart_data = pd.DataFrame({'솔루엠': [8, 9, 7.5, 9.5], '동양이엔피': [4, 4.5, 3.8, 5.2]}, index=['23.2Q', '23.3Q', '23.4Q', '24.1Q'])
+    st.line_chart(chart_data)
+with col_right:
+    st.write("생산 CAPA 증설 현황 (%)")
+    st.bar_chart({'솔루엠': 15, '동양이엔피': 8, 'CVTE': 20, '한솔': 3})
